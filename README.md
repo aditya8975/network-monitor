@@ -12,9 +12,6 @@ All frontend libraries are bundled in `static/vendor/`, so it works **offline** 
 ---
 ![images](images/nm3.PNG)
 ---
----
-![images](images/nm4.PNG)
----
 
 
 ## Quick start (Windows)
