@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><div class="card-header d-flex flex-wrap gap-2">
+  <input class="form-control form-control-sm w-auto" id="q" placeholder="Search alerts…">
+  <select class="form-select form-select-sm w-auto" id="fStatus"><option value="open">Open (active + acknowledged)</option><option value="active">Active</option><option value="acknowledged">Acknowledged</option><option value="resolved">Resolved</option><option value="">All history</option></select>
+  <select class="form-select form-select-sm w-auto" id="fSev"><option value="">All severities</option><option>Critical</option><option>Warning</option><option>Information</option></select></div>
+  <div class="table-wrap"><table class="table table-hover mb-0"><thead><tr><th>Severity</th><th>Title</th><th>Description</th><th>Device</th><th>Created</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody></table></div></div>
+{% endblock %}

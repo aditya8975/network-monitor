@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3 mb-3">
+{% for key,label,ico in [('device-availability','Device availability','bi-hdd-network'),('system-health','System health','bi-cpu'),('alert-history','Alert history','bi-bell'),('maintenance','Maintenance','bi-tools')] %}
+<div class="col-md-6 col-xl-3"><div class="card p-3"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi {{ ico }} fs-4 text-info"></i><b>{{ label }}</b></div>
+<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-secondary flex-fill" data-preview="{{ key }}" data-label="{{ label }}">Preview</button><a class="btn btn-sm btn-accent flex-fill" href="/api/reports/{{ key }}?format=csv"><i class="bi bi-download"></i> CSV</a></div></div></div>
+{% endfor %}</div>
+<div class="card"><div class="card-header" id="rTitle">Report preview</div><div class="table-wrap"><div id="rBody" class="empty"><i class="bi bi-file-earmark-text"></i>Choose a report above to preview it here.</div></div></div>
+{% endblock %}

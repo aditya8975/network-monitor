@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+    <input class="form-control form-control-sm w-auto" id="q" placeholder="Search name, IP, location…">
+    <select class="form-select form-select-sm w-auto" id="fStatus"><option value="">All statuses</option><option>online</option><option>offline</option><option>unknown</option></select>
+    <select class="form-select form-select-sm w-auto" id="fType"><option value="">All types</option>{% for t in device_types %}<option>{{ t }}</option>{% endfor %}</select>
+    <div class="ms-auto d-flex gap-2">
+      <button class="btn btn-sm btn-outline-secondary" id="checkAll"><i class="bi bi-arrow-repeat"></i> Check all</button>
+      <button class="btn btn-sm btn-accent" id="addBtn"><i class="bi bi-plus-lg"></i> Add device</button></div>
+  </div>
+  <div class="table-wrap"><table class="table table-hover mb-0"><thead><tr><th>Status</th><th>Name</th><th>IP address</th><th>Type</th><th>Location</th><th>Response</th><th>Loss</th><th>Last checked</th><th>Last success</th><th class="text-end">Actions</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="loading">Loading…</td></tr></tbody></table></div>
+</div>
+<div class="modal fade" id="devModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="devForm">
+  <div class="modal-header"><h5 class="modal-title" id="devTitle">Add device</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body vstack gap-3"><div class="alert alert-danger d-none" id="devErr"></div>
+    <input type="hidden" name="id">
+    <div><label class="form-label">Device name</label><input class="form-control" name="name" required maxlength="100"></div>
+    <div><label class="form-label">IP address</label><input class="form-control" name="ip_address" required placeholder="192.168.1.1"></div>
+    <div><label class="form-label">Device type</label><select class="form-select" name="device_type">{% for t in device_types %}<option>{{ t }}</option>{% endfor %}</select></div>
+    <div><label class="form-label">Location</label><input class="form-control" name="location" maxlength="100"></div>
+    <div><label class="form-label">Description</label><textarea class="form-control" name="description" rows="2" maxlength="500"></textarea></div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-accent">Save device</button></div></form></div></div>
+<div class="modal fade" id="histModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="histTitle">Availability history</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><div id="histSummary" class="mb-2 text-secondary"></div><div class="table-wrap" style="max-height:50vh"><table class="table table-sm"><thead><tr><th>Checked (local time)</th><th>Status</th><th>Response</th><th>Packet loss</th></tr></thead><tbody id="histRows"></tbody></table></div></div></div></div></div>
+{% endblock %}

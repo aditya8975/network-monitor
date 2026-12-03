@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><div class="card-header d-flex flex-wrap gap-2 align-items-center">
+  <select class="form-select form-select-sm w-auto" id="fDev"><option value="">All devices</option></select>
+  <input class="form-control form-control-sm w-auto" id="q" placeholder="Search records…">
+  <button class="btn btn-sm btn-accent ms-auto" id="addBtn"><i class="bi bi-plus-lg"></i> Add record</button></div>
+  <div class="table-wrap"><table class="table table-hover mb-0"><thead><tr><th>Date</th><th>Device</th><th>Technician</th><th>Issue</th><th>Resolution</th><th>Next due</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody></table></div></div>
+<div class="modal fade" id="mModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="mForm">
+  <div class="modal-header"><h5 class="modal-title">Add maintenance record</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body vstack gap-3"><div class="alert alert-danger d-none" id="mErr"></div>
+    <div><label class="form-label">Device</label><select class="form-select" name="device_id" id="mDev" required></select></div>
+    <div class="row g-2"><div class="col"><label class="form-label">Maintenance date</label><input type="date" class="form-control" name="maintenance_date" required></div>
+    <div class="col"><label class="form-label">Next maintenance</label><input type="date" class="form-control" name="next_maintenance_date"></div></div>
+    <div><label class="form-label">Technician</label><input class="form-control" name="technician" required maxlength="100"></div>
+    <div><label class="form-label">Issue description</label><textarea class="form-control" name="issue" rows="2" required maxlength="1000"></textarea></div>
+    <div><label class="form-label">Resolution notes</label><textarea class="form-control" name="resolution" rows="2" maxlength="1000"></textarea></div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-accent">Save record</button></div></form></div></div>
+{% endblock %}

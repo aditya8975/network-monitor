@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card p-3"><div class="d-flex justify-content-between"><b>CPU</b><span id="s-cpu">–</span></div><div class="progress mt-2" style="height:8px"><div class="progress-bar" id="p-cpu"></div></div><small class="text-secondary" id="s-cpu2"></small></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="d-flex justify-content-between"><b>Memory</b><span id="s-ram">–</span></div><div class="progress mt-2" style="height:8px"><div class="progress-bar" id="p-ram"></div></div><small class="text-secondary" id="s-ram2"></small></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="d-flex justify-content-between"><b>Disk</b><span id="s-disk">–</span></div><div class="progress mt-2" style="height:8px"><div class="progress-bar" id="p-disk"></div></div><small class="text-secondary" id="s-disk2"></small></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-8"><div class="card"><div class="card-header d-flex justify-content-between align-items-center">Utilization history
+    <select class="form-select form-select-sm w-auto" id="range"><option value="15">15 minutes</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option></select></div>
+    <div class="card-body"><div class="chart-box" style="height:300px"><canvas id="chHist"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Network traffic</div><div class="card-body">
+    <div class="mb-2"><i class="bi bi-arrow-up-circle text-success"></i> Upload <b id="t-up">–</b><div class="text-secondary small" id="t-sent"></div></div>
+    <div><i class="bi bi-arrow-down-circle text-primary"></i> Download <b id="t-down">–</b><div class="text-secondary small" id="t-recv"></div></div>
+    <hr><div>Uptime: <b id="s-uptime">–</b></div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card"><div class="card-header">System information</div><div class="card-body" id="sysinfo"><div class="loading">Loading…</div></div></div></div>
+  <div class="col-lg-7"><div class="card"><div class="card-header">Network interfaces</div><div class="table-wrap"><table class="table table-sm mb-0"><thead><tr><th>Name</th><th>Status</th><th>IPv4</th><th>MAC</th><th>Speed</th><th>Sent</th><th>Received</th></tr></thead><tbody id="ifaces"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody></table></div></div></div>
+</div>{% endblock %}

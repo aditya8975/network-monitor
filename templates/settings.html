@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<form class="card" id="setForm" style="max-width:760px"><div class="card-header">Monitoring intervals and alert thresholds</div>
+<div class="card-body row g-3"><div class="alert alert-danger d-none" id="setErr"></div>
+{% for k,l,u,h in [('system_interval','System sampling interval','seconds','2 – 300'),('device_interval','Device check interval','seconds','10 – 3600'),('ping_timeout_ms','Ping timeout (per packet)','ms','200 – 5000'),('cpu_threshold','CPU alert threshold','%','1 – 100'),('ram_threshold','RAM alert threshold','%','1 – 100'),('disk_threshold','Disk alert threshold','%','1 – 100'),('maintenance_warning_days','Maintenance reminder lead time','days','0 – 90'),('retention_days','History retention','days','1 – 365')] %}
+<div class="col-md-6"><label class="form-label">{{ l }}</label><div class="input-group"><input type="number" class="form-control" name="{{ k }}" required><span class="input-group-text">{{ u }}</span></div><div class="form-text">Allowed: {{ h }}</div></div>
+{% endfor %}</div>
+<div class="card-footer text-end"><button class="btn btn-accent">Save settings</button></div></form>
+{% endblock %}

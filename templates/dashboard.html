@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3 mb-3" id="cards">
+{% for id,lbl,ico,col in [('c-total','Registered devices','bi-hdd-network',''),('c-online','Online devices','bi-check-circle','' ),('c-offline','Offline devices','bi-x-circle','red'),('c-alerts','Active alerts','bi-bell','amber'),('c-cpu','CPU usage','bi-cpu','blue'),('c-ram','RAM usage','bi-memory','blue'),('c-disk','Disk utilization','bi-device-hdd','blue'),('c-uptime','System uptime','bi-clock-history',''),('c-net','Network connectivity','bi-globe2',''),('c-lat','Average latency','bi-speedometer','')] %}
+<div class="col-6 col-md-4 col-xl"><div class="card stat"><div class="ico {{ col }}"><i class="bi {{ ico }}"></i></div><div><div class="val" id="{{ id }}">–</div><div class="lbl">{{ lbl }}</div></div></div></div>
+{% endfor %}</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card"><div class="card-header">CPU usage (last 30 min)</div><div class="card-body"><div class="chart-box"><canvas id="chCpu"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Memory usage (last 30 min)</div><div class="card-body"><div class="chart-box"><canvas id="chRam"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="card"><div class="card-header">Disk usage</div><div class="card-body"><div class="chart-box"><canvas id="chDisk"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="card"><div class="card-header">Device availability (24 h)</div><div class="card-body"><div class="chart-box"><canvas id="chAvail"></canvas></div><div class="empty d-none" id="availEmpty"><i class="bi bi-hdd-network"></i>No device checks yet. Add a device to start tracking availability.</div></div></div></div>
+  <div class="col-lg-4"><div class="card"><div class="card-header">Alert history (7 days)</div><div class="card-body"><div class="chart-box"><canvas id="chAlerts"></canvas></div><div class="empty d-none" id="alertsEmpty"><i class="bi bi-bell-slash"></i>No alerts in the last 7 days.</div></div></div></div>
+  <div class="col-12"><div class="card"><div class="card-header">Open alerts</div><div id="recentAlerts" class="p-0"></div></div></div>
+</div>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card"><div class="card-header">Ping</div><div class="card-body">
+    <form class="row g-2 mb-3" data-tool="ping"><div class="col"><input class="form-control" name="host" placeholder="IP address or hostname" required></div>
+    <div class="col-auto"><select class="form-select" name="count"><option>4</option><option>2</option><option>8</option></select></div>
+    <div class="col-auto"><button class="btn btn-accent">Ping</button></div></form><div class="out" id="out-ping"></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">DNS lookup</div><div class="card-body">
+    <form class="row g-2 mb-3" data-tool="dns"><div class="col"><input class="form-control" name="host" placeholder="Hostname or IP address" required></div>
+    <div class="col-auto"><button class="btn btn-accent">Lookup</button></div></form><div class="out" id="out-dns"></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Port connectivity test</div><div class="card-body">
+    <form class="row g-2 mb-3" data-tool="port"><div class="col"><input class="form-control" name="host" placeholder="Host" required></div>
+    <div class="col-3"><input class="form-control" name="port" type="number" min="1" max="65535" placeholder="Port" required></div>
+    <div class="col-auto"><button class="btn btn-accent">Test</button></div></form><div class="out" id="out-port"></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header d-flex justify-content-between">Local IP configuration <button class="btn btn-sm btn-outline-secondary" id="reloadIp"><i class="bi bi-arrow-repeat"></i> Refresh</button></div>
+    <div class="card-body"><div id="ipSummary" class="mb-2"><div class="loading">Loading…</div></div></div></div></div>
+  <div class="col-12"><div class="card"><div class="card-header">Interface status</div><div class="table-wrap"><table class="table table-sm mb-0"><thead><tr><th>Interface</th><th>Status</th><th>IPv4</th><th>IPv6</th><th>MAC</th><th>Speed</th><th>MTU</th></tr></thead><tbody id="ifaceRows"></tbody></table></div></div></div>
+  <div class="col-12"><div class="card"><div class="card-header">Raw ipconfig output</div><div class="card-body"><pre class="out" id="ipRaw">Loading…</pre></div></div></div>
+</div>{% endblock %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · Network Monitor</title>
+<script>document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('nm-theme')||'dark')</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ page }}">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><i class="bi bi-diagram-3-fill"></i> Network Monitor</div>
+  <nav>{% for key, url, label, icon in nav %}
+    <a href="{{ url }}" class="{{ 'active' if key == page }}"><i class="bi {{ icon }}"></i>{{ label }}</a>
+  {% endfor %}</nav>
+  <div class="sb-foot"><span class="dot" id="liveDot"></span><span id="liveText">Connecting…</span></div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="btn btn-sm btn-outline-secondary d-lg-none" id="menuBtn" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+    <h1>{{ title }}</h1>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <small class="text-secondary d-none d-md-inline" id="clock"></small>
+      <button class="btn btn-sm btn-outline-secondary" id="themeBtn" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+    </div>
+  </header>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
