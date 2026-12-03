@@ -2,9 +2,21 @@
 
 A local IT-monitoring web app for Windows (also runs on Linux/macOS): Flask + SQLite + psutil + Bootstrap 5 + Chart.js.
 All frontend libraries are bundled in `static/vendor/`, so it works **offline** with no paid services.
+
 ---
-![images](images/go1.png)
+![images](images/nm1.PNG)
 ---
+---
+![images](images/nm2.PNG)
+---
+---
+![images](images/nm3.PNG)
+---
+---
+![images](images/nm4.PNG)
+---
+
+
 ## Quick start (Windows)
 1. Install Python 3.9+ from python.org (tick **Add python.exe to PATH**).
 2. Double-click **`run.bat`**. It creates a virtual environment, installs dependencies, starts the server and opens
